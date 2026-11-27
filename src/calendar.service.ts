@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ConfigService } from './config.service';
+import { config } from './config';
 import { Hub } from './hub.service';
 import './es5';
 import { User } from './user.service';
@@ -644,23 +645,69 @@ export class CalendarService {
    */
   getDefaultTimeByDay(day: Date, hub?: Hub): number {
     const targetHub = hub || this.getDefaultHub();
-    if (!targetHub) {
+    if (!day || isNaN(day.getTime())) {
       return 16;
     }
 
-    // ✅ VALIDATION: Vérifier que day est valide
-    if (!day || isNaN(day.getTime())) {
-      return 16; // Fallback safe
+    // config.shared.shipping.defaultTimeByDay : "jour:créneau,...".
+    // Ce n'est pas hub.shippingtimes (créneau → libellé). On ne touche pas à ce format.
+    // La config chargée est le singleton `config`, pas ConfigService.defaultConfig.
+    const spec = config.shared && config.shared.shipping && config.shared.shipping.defaultTimeByDay;
+    const parsed = CalendarService.parseDefaultTimeByDay(spec);
+    const weekDay = this.hubWeekDay(day, targetHub);
+    if (parsed && parsed[weekDay] != null) {
+      return parsed[weekDay];
     }
 
-    // day est UTC, mais doit être comparé avec config hub Swiss
-    const dayHub = this.toHubTime(day, targetHub);
+    // Seulement si la chaîne est absente, invalide, ou ne contient pas ce jour.
+    return weekDay === 6 ? 12 : 16;
+  }
 
-    // Samedi Swiss = 12h, autres jours = 16h (ou config hub)
-    if (!targetHub.shippingtimes) {
-      return (dayHub.getDay() === 6) ? 12 : 16;
+  private hubWeekDay(day: Date, hub?: Hub): number {
+    const timezone = this.getHubTimezone(hub);
+    const name = new Intl.DateTimeFormat('en-US', { timeZone: timezone, weekday: 'short' }).format(day);
+    const index: { [name: string]: number } = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    const weekDay = index[name];
+    return weekDay == null ? day.getUTCDay() : weekDay;
+  }
+
+  /**
+   * "0:16,1:16,2:16,3:16,4:16,5:16,6:12"
+   * Jour 0..6, créneau 8|10|12|14|16|18, séparateurs ":" et ",".
+   * Chaîne vide ou invalide → null (le créneau retombe alors sur 12h le samedi, 16h sinon).
+   */
+  static parseDefaultTimeByDay(spec: string): { [day: number]: number } | null {
+    if (typeof spec !== 'string' || !spec.trim()) {
+      return null;
     }
-    return targetHub.shippingtimes[dayHub.getDay()] || 16;
+    const slots = [8, 10, 12, 14, 16, 18];
+    const map: { [day: number]: number } = {};
+    const parts = spec.split(',');
+    for (const part of parts) {
+      const bits = part.trim().split(':');
+      if (bits.length !== 2) {
+        return null;
+      }
+      const dayToken = bits[0].trim();
+      const slotToken = bits[1].trim();
+      const day = Number(dayToken);
+      const slot = Number(slotToken);
+      if (!/^[0-6]$/.test(dayToken) || slots.indexOf(slot) === -1 || String(slot) !== slotToken) {
+        return null;
+      }
+      if (Object.prototype.hasOwnProperty.call(map, day)) {
+        return null;
+      }
+      map[day] = slot;
+    }
+    return map;
+  }
+
+  static isValidDefaultTimeByDay(spec: string): boolean {
+    if (spec == null || String(spec).trim() === '') {
+      return true;
+    }
+    return !!CalendarService.parseDefaultTimeByDay(spec);
   }
 
   /**

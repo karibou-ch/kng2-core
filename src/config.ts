@@ -128,11 +128,18 @@ export class Config {
 
 
   getDefaultTimeByDay(day:Date): number {
-    // get default value before shared config is loaded (FIXME remove => (day.getDay()==6)?12:16)
-    if(!this.shared.shipping ||!this.shared.shipping.defaultTimeByDay) {
-      return (day.getDay()==6)?12:16;
+    const weekDay = day.getDay();
+    const spec = this.shared.shipping && this.shared.shipping.defaultTimeByDay;
+    if (typeof spec === 'string') {
+      const parts = spec.split(',');
+      for (const part of parts) {
+        const bits = part.trim().split(':');
+        if (bits.length === 2 && Number(bits[0]) === weekDay && /^(8|10|12|14|16|18)$/.test(bits[1].trim())) {
+          return Number(bits[1]);
+        }
+      }
     }
-    return this.shared.shipping.defaultTimeByDay[day.getDay()];
+    return (weekDay === 6) ? 12 : 16;
   }
 
   getShippingDistrict(postalCode) {
