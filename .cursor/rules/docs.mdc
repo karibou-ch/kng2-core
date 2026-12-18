@@ -1,0 +1,34 @@
+---
+description: >-
+  Une page de kng2-core décrit un service exporté. Pas d'écran, pas de DESIGN.
+  L'écran qui consomme le service vit dans karibou-seed ou kio2-admin.
+globs: docs/**/*.md
+alwaysApply: false
+---
+
+# Doc — kng2-core
+
+Une page va dans le dépôt qui porte le code qu'elle décrit. Ici : le contrat d'un service exporté.
+
+| Rôle | Où |
+| --- | --- |
+| Service | `docs/` de ce dépôt (`CartService`, `CalendarService`, `UserService`, `ProductService`, `OrderService`, `ConfigService`) |
+| Écran boutique | `karibou-seed` |
+| Écran vendeur / logistique / admin | `kio2-admin` |
+| Spec métier HTTP | `karibou-api.wiki` |
+
+Ce dépôt n'a pas d'écran. Pas de `DESIGN.md`. Le thème est dans `karibou-seed`.
+
+## Arbre
+
+| Niveau | Fichier | Rôle |
+| --- | --- | --- |
+| 1. Index | `docs/00.INDEX.md` | Absent tant qu'il n'est pas écrit. Ne pas l'inventer. |
+| 2. Racine | `N.<INVARIANT>.md` | Contrat d'un service exporté (API, types, appels HTTP, spec). Cite l'écran et la spec wiki sans les redécrire. |
+| 3. Feuille | `N.<INVARIANT>.<SUJET>.md` | Un symbole, un fichier, un spec sous `src/**/*.spec.ts`. |
+
+## Gabarit
+
+Contrat exporté, types, appels HTTP, test (`verify.mdc`), lien vers la spec wiki et vers l'écran consommateur.
+
+Pas de nouveau markdown sans demande. Bloc absent : écrire « absent ».

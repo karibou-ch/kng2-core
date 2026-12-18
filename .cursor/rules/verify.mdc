@@ -1,0 +1,27 @@
+---
+description: Contrat de preuve kng2-core — un spec Karma du service exporté. Toujours actif.
+alwaysApply: true # pragma: allowlist secret
+---
+
+# Projet
+
+Avant de dire done sur un comportement : lire `docs/README.CURSOR.md`.
+Skill : `.cursor/skills/verify-kng2-core/`.
+Done = le spec nommé a tourné. Un `ng build` ou un lint ne prouvent pas un service.
+
+## Librairie
+
+- Services partagés consommés par `karibou-seed` et `kio2-admin` (`CartService`, `CalendarService`, `UserService`, `ProductService`, `OrderService`, `ConfigService`).
+- Pas d'écran dans ce dépôt. Pas de `DESIGN`. Le thème vit dans `karibou-seed` (`karibou-design.mdc`, `src/styles/`).
+- L'API HTTP se prouve dans `karibou-api`. Un spec de service ne prouve pas la route.
+- Pas de client `agentic-client`, pas de simulateur Jest, pas de registre James.
+- `tsconfig.spec.json` n'inclut que `src/**/*.spec.ts`. `test/user.service.normalizePhone.spec.ts` n'est pas un driver Karma.
+
+## Preuve
+
+- Spec : `NODE_OPTIONS=--openssl-legacy-provider npx ng test --watch=false --browsers=ChromeHeadless --include=<src/….spec.ts>`.
+- Un fichier sous `src/**/*.spec.ts`. Jamais `npm test` (watch, suite entière). `npm run build:test` lance toute la suite : ce n'est pas la preuve d'un service.
+- Node : `.nvmrc` (22). `nvm use` avant Karma.
+- Pas de `ng serve` comme preuve. Cette librairie n'a pas d'écran à cliquer.
+- Le `it` nommé passe, exit 0.
+- Verdict : `VERIFIED | NOT VERIFIED | INCONCLUSIVE`.
