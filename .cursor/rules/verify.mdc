@@ -21,8 +21,8 @@ Done = le spec nommé a tourné. Un `ng build` ou un lint ne prouvent pas un ser
 
 - Spec : `NODE_OPTIONS=--openssl-legacy-provider npx ng test --watch=false --browsers=ChromeHeadless --include=<src/….spec.ts>`.
 - Un fichier sous `src/**/*.spec.ts`. Jamais `npm test` (watch, suite entière). `npm run build:test` lance toute la suite : ce n'est pas la preuve d'un service.
-- Node : `.nvmrc` (22). `nvm use` avant Karma.
+- Node : `.nvmrc` (22). `nvm use` seulement si `node` n'est pas cette majeure.
 - Pas de `ng serve` comme preuve. Cette librairie n'a pas d'écran à cliquer.
-- Le reporter `progress` n'imprime pas le titre d'un `it` vert. Preuve : exit 0, un seul `--include`, `Executed N of N SUCCESS`, N = nombre de `it(` actifs du fichier, N au moins 1.
+- Le reporter `progress` n'imprime pas le titre d'un `it` vert. Preuve : exit 0, un seul `--include`, `Executed N of M`. N compte les `it(` et `fit(` qui ne sont pas des `xit(` et qui ne sont pas commentés. `xit(` est sauté. N au moins 1.
 - `src/config.service.spec.ts` n'a aucun `it` actif. Il ne prouve pas `ConfigService`.
 - Verdict : `VERIFIED | NOT VERIFIED | INCONCLUSIVE`.

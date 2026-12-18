@@ -34,7 +34,7 @@ Il n'y a pas de carte `features/`. Le driver est un spec sous `src/**/*.spec.ts`
 
 | Driver | Commande | Fini quand |
 | --- | --- | --- |
-| Spec | `NODE_OPTIONS=--openssl-legacy-provider npx ng test --watch=false --browsers=ChromeHeadless --include=<src/….spec.ts>` | exit 0, `Executed N of N SUCCESS`, N = `it(` actifs du fichier |
+| Spec | `NODE_OPTIONS=--openssl-legacy-provider npx ng test --watch=false --browsers=ChromeHeadless --include=<src/….spec.ts>` | exit 0, `Executed N of M`, N = `it(` lancés (pas les `xit`) |
 
 Karma ne charge pas `test/user.service.normalizePhone.spec.ts` (`tsconfig.spec.json` n'inclut que `src/**/*.spec.ts`).
 

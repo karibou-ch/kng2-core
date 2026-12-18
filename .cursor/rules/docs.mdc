@@ -8,6 +8,8 @@ alwaysApply: false
 
 # Doc — kng2-core
 
+`docs/README.CURSOR.md` est le contrat de l'agent. Cette règle ne s'applique pas à ce fichier.
+
 Une page va dans le dépôt qui porte le code qu'elle décrit. Ici : le contrat d'un service exporté.
 
 | Rôle | Où |
