@@ -23,6 +23,6 @@ Done = le spec nommé a tourné. Un `ng build` ou un lint ne prouvent pas un ser
 - Un fichier sous `src/**/*.spec.ts`. Jamais `npm test` (watch, suite entière). `npm run build:test` lance toute la suite : ce n'est pas la preuve d'un service.
 - Node : `.nvmrc` (22). `nvm use` seulement si `node` n'est pas cette majeure.
 - Pas de `ng serve` comme preuve. Cette librairie n'a pas d'écran à cliquer.
-- Le reporter `progress` n'imprime pas le titre d'un `it` vert. Ne pas recompter les `it(` du fichier (`xit`, `xdescribe`, `fit`, `fdescribe`). Preuve : exit 0, un seul `--include`, `Executed N of M`, N au moins 1, `SUCCESS`. Zéro spec exécuté n'est pas une preuve.
+- Le reporter `progress` n'imprime pas le titre d'un `it` vert. Preuve d'un `it` nommé : exit 0, un seul `--include`, `Executed N of N SUCCESS`, N au moins 1, aucune ligne `skipped`, et ce `it` est un `it(` simple (pas `xit`, `it.skip`, `pending`, pas dans un `xdescribe`, pas écarté par un `fit` ou `fdescribe`). Sinon ce run ne prouve pas ce `it`.
 - `src/config.service.spec.ts` n'a aucun `it` actif. Il ne prouve pas `ConfigService`.
 - Verdict : `VERIFIED | NOT VERIFIED | INCONCLUSIVE`.
