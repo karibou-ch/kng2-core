@@ -31,6 +31,6 @@ Ce dépôt n'a pas d'écran. Pas de `DESIGN.md`. Le thème est dans `karibou-see
 
 ## Gabarit
 
-Contrat exporté, types, appels HTTP, test (`verify.mdc`), lien vers la spec wiki et vers l'écran consommateur.
+Contrat exporté, types, appels HTTP, spec Karma du service, lien vers la spec wiki et vers l'écran consommateur.
 
 Pas de nouveau markdown sans demande. Bloc absent : écrire « absent ».
