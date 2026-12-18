@@ -49,7 +49,8 @@ After an edit, rerun the specs of the same service, still not the whole suite:
 | calendrier | `src/calendar.service.spec.ts` |
 | compte | `src/user.service.spec.ts` |
 | commande | `src/order/order.service.spec.ts` |
-| config | `src/config.service.spec.ts` |
+
+`src/config.service.spec.ts` has no active `it`: the `describe` body is commented out. That file does not prove `ConfigService`.
 
 
 ## Evidence
@@ -59,7 +60,8 @@ Write proof under `.cursor/skills/verify-kng2-core/artifacts/<spec-id>/`. Keep `
 Proof standards:
 
 - Exercise the behavior the screen or the service actually uses. A private helper call is not the proof unless that helper is the change.
-- The log must show the `it` title passing, not only `TOTAL:`.
+- Karma's `progress` reporter (`karma.conf.js`) prints `Executed N of N SUCCESS` and `TOTAL: N SUCCESS`. It does not print a passing `it` title. A failure names the spec.
+- Proof of the named file: exit 0, that file is the only `--include`, and N equals the number of active `it(` in the file. A commented `it` does not count. N is at least 1. A file with no active `it` is not a proof.
 - A screenshot without a click is not proof of a screen.
 - `ng build` and lint are not proof.
 - Verdict: `VERIFIED | NOT VERIFIED | INCONCLUSIVE`. Missing Chrome is INCONCLUSIVE env. Do not swap the driver to make it green.
